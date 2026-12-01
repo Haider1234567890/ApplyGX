@@ -1,0 +1,30 @@
+# One-click deploy on Render: New + > Blueprint, point it at your repo.
+services:
+  - type: web
+    name: applygx
+    runtime: node
+    plan: starter            # a persistent disk needs a paid instance
+    buildCommand: echo "nothing to build"
+    startCommand: node server.js
+    healthCheckPath: /health
+    disk:
+      name: applygx-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - { key: NODE_ENV, value: production }
+      - { key: DATA_DIR, value: /data }
+      - { key: TRUST_PROXY, value: "1" }
+      - { key: PUBLIC_URL, sync: false }          # https://your-domain
+      - { key: SITE_NAME, value: ApplyGX }
+      - { key: SUPPORT_EMAIL, sync: false }
+      - { key: ANTHROPIC_API_KEY, sync: false }
+      - { key: STRIPE_SECRET_KEY, sync: false }
+      - { key: STRIPE_WEBHOOK_SECRET, sync: false }
+      - { key: STRIPE_PRICE_TOPUP, sync: false }
+      - { key: STRIPE_PRICE_PRO, sync: false }
+      - { key: RESEND_API_KEY, sync: false }      # optional: password-reset emails
+      - { key: MAIL_FROM, sync: false }           # e.g. ApplyGX <hello@your-domain>
+      - { key: LINK_OPERA, sync: false }          # store listing URLs, once approved
+      - { key: LINK_CHROME, sync: false }
+      - { key: LINK_FIREFOX, sync: false }

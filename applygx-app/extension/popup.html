@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>ApplyGX</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="logo"></span><div><b>ApplyGX</b><small>Job application assistant</small></div></div>
+    <button id="credits" class="pill" title="Your applications left today"></button>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button data-tab="job" class="on">Job</button>
+    <button data-tab="cv">CV boost</button>
+    <button data-tab="cover">Letter</button>
+    <button data-tab="library">Library</button>
+    <button data-tab="tracker">Tracker</button>
+    <button data-tab="account">Account</button>
+  </nav>
+
+  <div id="toast" role="status"></div>
+
+  <main>
+    <!-- JOB -->
+    <section id="tab-job" class="pane on">
+      <p class="intro">Reads the job you're looking at and tells you what it asks for and how well your CV fits. Each job you work on uses one of your daily applications.</p>
+      <div id="setup" class="card setup hidden">
+        <b>Start here: add your CV</b>
+        <span class="hint">ApplyGX needs your CV to match and tailor things to each job.</span>
+        <button id="goCv" class="primary">Add my CV</button>
+      </div>
+      <div class="card">
+        <div class="row"><input id="jTitle" placeholder="Job title"><input id="jCompany" placeholder="Company"></div>
+        <textarea id="jDesc" rows="5" placeholder="The job description appears here automatically. You can also paste it."></textarea>
+        <button id="btnAnalyze" class="primary">Analyze and match to my CV</button>
+        <div class="row"><button id="btnTrack" class="grow">Save job</button><button id="btnApplied" class="grow">I've applied</button></div>
+        <div class="hint" id="jHint"></div>
+      </div>
+      <div id="quickSkills" class="card hidden">
+        <h3>Skills spotted instantly</h3>
+        <div class="chips"></div>
+        <div class="hint" id="quickLegend"></div>
+      </div>
+      <div id="analysis"></div>
+    </section>
+
+    <!-- CV BOOST -->
+    <section id="tab-cv" class="pane">
+      <p class="intro">A CV bullet is one of the short lines under each job on your CV, like "Led a team of 5 and cut costs by 12%". This rewrites yours using the words this job is looking for. Copy them into your CV.</p>
+      <div class="card">
+        <label>Which CV to improve <select id="cvBase"></select></label>
+        <label>Anything to stress? (optional) <input id="cvFocus" placeholder="e.g. teamwork, using Excel"></label>
+        <div class="row">
+          <label class="narrow">How many <select id="cvCount"><option>4</option><option selected>6</option><option>8</option></select></label>
+          <button id="btnBullets" class="primary grow">Improve my CV lines</button>
+        </div>
+      </div>
+      <div class="card pro-card">
+        <div class="row between"><h3>Advanced tuning <span class="tag-pro">Pro</span></h3><button class="mini pri prolock go-pro">Unlock</button></div>
+        <label>Writing style
+          <select id="cvStyle" data-pro>
+            <option value="">Balanced</option><option value="achievement">Results first (numbers)</option>
+            <option value="ats">Packed with the job's keywords</option><option value="punchy">Short and punchy</option>
+          </select></label>
+        <label class="check"><input type="checkbox" id="cvAlts" data-pro> Give me a second wording for each line</label>
+      </div>
+      <div id="bulletsOut"></div>
+    </section>
+
+    <!-- LETTER -->
+    <section id="tab-cover" class="pane">
+      <p class="intro">Writes a cover letter for this job using your CV. Edit it, then paste it into the application with one click.</p>
+      <div class="card">
+        <div class="row">
+          <label class="grow">Tone
+            <select id="coTone">
+              <option value="professional">Professional</option><option value="friendly">Friendly</option>
+              <option value="confident">Confident</option><option value="concise">Concise</option>
+              <option value="enthusiastic">Enthusiastic</option>
+            </select></label>
+          <label class="grow">Which CV to use <select id="coBase"></select></label>
+        </div>
+        <label>Anything to add? (optional) <input id="coNotes" placeholder="e.g. I can start in March"></label>
+        <button id="btnCover" class="primary">Write my cover letter</button>
+      </div>
+      <div class="card pro-card">
+        <div class="row between"><h3>Advanced tuning <span class="tag-pro">Pro</span></h3><button class="mini pri prolock go-pro">Unlock</button></div>
+        <div class="row">
+          <label class="grow">Length
+            <select id="coLength" data-pro>
+              <option value="">Standard (about 280 words)</option><option value="short">Short (about 150)</option><option value="detailed">Detailed (about 400)</option>
+            </select></label>
+          <label class="grow">Approach
+            <select id="coStructure" data-pro>
+              <option value="">Standard</option><option value="story">Tell a story</option><option value="achievement">Lead with achievements</option>
+            </select></label>
+        </div>
+        <label>Hiring manager's name <input id="coManager" data-pro placeholder="e.g. Ms Patel"></label>
+        <label>Match my writing voice <textarea id="coVoice" data-pro rows="3" placeholder="Paste a paragraph you've written, such as an old email or letter"></textarea></label>
+      </div>
+      <div id="coOut" class="card hidden">
+        <textarea id="coText" rows="14"></textarea>
+        <div class="row wrap">
+          <button id="coCopy">Copy</button>
+          <button id="coFill" class="primary">Fill into this page</button>
+          <button id="coSave">Save to library</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIBRARY -->
+    <section id="tab-library" class="pane">
+      <p class="intro">Save your CVs and cover letters here once. On an application page, press <b>Attach to page</b> to add your CV to the upload box, with no digging through folders.</p>
+      <div class="row between">
+        <div class="seg" id="libFilter">
+          <button data-f="all" class="on">All</button><button data-f="cv">CVs</button><button data-f="cover">Letters</button>
+        </div>
+        <button id="libNew" class="primary">Add document</button>
+      </div>
+      <div id="docForm" class="card hidden">
+        <div class="row"><input id="dName" placeholder="Name, e.g. CV – Marketing"><select id="dType"><option value="cv">CV</option><option value="cover">Cover letter</option></select></div>
+        <label>Your file (PDF, Word or text)<input id="dFile" type="file" accept=".pdf,.doc,.docx,.txt,.md,.rtf"></label>
+        <div class="hint" id="dHint"></div>
+        <label>The words in it (so the AI can read it)<textarea id="dText" rows="6" placeholder="Paste the text of this document here"></textarea></label>
+        <div class="row"><button id="dSave" class="primary grow">Save</button><button id="dCancel">Cancel</button></div>
+      </div>
+      <div id="docList"></div>
+    </section>
+
+    <!-- TRACKER -->
+    <section id="tab-tracker" class="pane">
+      <p class="intro">Your list of jobs, so you remember where you've applied and what happened next. Jobs are added here when you press <b>Save job</b> or <b>I've applied</b>, or when you use ApplyGX on them. Connect your account and they also appear on the website dashboard.</p>
+      <div id="stats" class="stats"></div>
+      <div id="appList"></div>
+    </section>
+
+    <!-- ACCOUNT -->
+    <section id="tab-account" class="pane">
+      <p class="intro">Your plan, your CV and your preferences.</p>
+      <div id="connect"></div>
+      <div id="plan"></div>
+      <div class="card">
+        <h3>Your details</h3>
+        <label>Your name (goes at the bottom of letters) <input id="pName"></label>
+        <label>Usual letter tone
+          <select id="sTone">
+            <option value="professional">Professional</option><option value="friendly">Friendly</option>
+            <option value="confident">Confident</option><option value="concise">Concise</option>
+            <option value="enthusiastic">Enthusiastic</option>
+          </select></label>
+        <label>Your CV (as text)
+          <textarea id="pCv" rows="8" placeholder="Paste your CV here."></textarea>
+          <span class="hint">Tip: open your CV, press Ctrl+A then Ctrl+C to copy everything, then paste it here.</span>
+        </label>
+        <button id="sSave" class="primary">Save my details</button>
+      </div>
+      <div class="row"><button id="sWipe" class="danger">Delete data in this browser</button></div>
+      <p class="hint">Your CV and the job text are sent only to the ApplyGX service to write your results. Files you add to the library stay in this browser.</p>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

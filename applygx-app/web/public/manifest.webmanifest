@@ -1,0 +1,14 @@
+{
+  "name": "ApplyGX",
+  "short_name": "ApplyGX",
+  "description": "Job application assistant: match, CV lines, cover letters, tracker.",
+  "start_url": "/app",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0d0b17",
+  "theme_color": "#0d0b17",
+  "icons": [
+    { "src": "/icons/192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

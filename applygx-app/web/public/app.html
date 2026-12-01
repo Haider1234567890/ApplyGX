@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard – {{SITE}}</title>
+  <meta name="theme-color" content="#0d0b17">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/32.png">
+  <link rel="apple-touch-icon" href="/icons/192.png">
+  <link rel="stylesheet" href="/site.css">
+</head>
+<body data-site="{{SITE}}" data-chrome="{{LINK_CHROME}}" data-firefox="{{LINK_FIREFOX}}" data-opera="{{LINK_OPERA}}">
+  <div class="shell">
+    <aside class="side" id="side" aria-label="Main"></aside>
+    <main class="dash" id="view"><p class="hint">Loading…</p></main>
+  </div>
+  <div id="modal"></div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
